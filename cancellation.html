@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cancel Ticket</title>
+  <style>
+    body { font-family: Arial; background:#eef; }
+    .box {
+      width:530px; margin:50px auto; padding:20px;
+      background:#fff; border-radius:8px;
+    }
+    input, button {
+      width:95%; padding:10px; margin:8px 0;
+    }
+    button { background:red; color:#fff; border:none; }
+    .details { background:#f4f4f4; padding:15px; display:none; }
+    .success { color:green; font-weight:bold; text-align:center; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Cancel Ticket</h2>
+
+  <input type="text" id="prn" placeholder="Enter PRN Number">
+  <button onclick="searchTicket()">Submit</button>
+
+  <div class="details" id="details">
+    <p><b>name:</b> <span id="pname"></span></p>
+    <p><b>Age:</b> <span id="age"></span></p>
+    <p><b>Contact:</b> <span id="contact"></span></p>
+    <p><b>Train:</b> <span id="train"></span></p>
+    <p><b>Route:</b> <span id="route"></span></p>
+    <button onclick="cancel()">OK (Confirm Cancellation)</button>
+  </div>
+
+  <div class="success" id="msg"></div>
+</div>
+
+<script>
+function searchTicket() {
+  const prn = document.getElementById("prn").value;
+  const ticket = localStorage.getItem(prn);
+
+  if (!ticket) {
+    alert("PRN Not Found");
+    return;
+  }
+
+  const t = JSON.parse(ticket);
+  document.getElementById("details").style.display = "block";
+
+  document.getElementById("pname").innerText = t.name;
+  document.getElementById("age").innerText = t.age;
+  document.getElementById("contact").innerText = t.contact;
+  document.getElementById("train").innerText =
+    t.trainNo + " - " + t.trainName;
+  document.getElementById("route").innerText =
+    t.from + " to " + t.to;
+}
+
+
+function cancel() {
+  document.getElementById("msg").innerHTML =
+    "❌ Ticket Cancelled Successfully";
+}
+</script>
+
+</body>
+</html>

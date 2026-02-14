@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reservation</title>
+  <style>
+    body { font-family: Arial; background:#eef; }
+    .box {
+      width:530px; margin:50px auto; padding:20px;
+      background:#fff; border-radius:8px;
+    }
+    input, select, button {
+      width:95%; padding:10px; margin:8px 0;
+    }
+    button { background:green; color:#fff; border:none; }
+    .success { color:green; font-weight:bold; text-align:center; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Train Reservation</h2>
+
+  <form onsubmit="saveTicket(); return false;">
+    <input type="text" id="pname" placeholder="Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+    <input type="text" id="contact" placeholder="Contact Number" required>
+    <input type="text" id="trainNo" placeholder="Train Number" required>
+    <input type="text" id="trainName" placeholder="Train Name" required>
+
+    <select id="classType" required>
+      <option value="">Class Type</option>
+      <option>Sleeper</option>
+      <option>AC</option>
+      <option>General</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <input type="text" id="from" placeholder="From" required>
+    <input type="text" id="to" placeholder="To" required>
+
+    <button type="submit">Book Ticket</button>
+  </form>
+
+  <div class="success" id="msg"></div>
+</div>
+
+<script>
+function saveTicket() {
+  const prn = "PRN" + Math.floor(Math.random() * 100000);
+
+  const ticket = {
+    prn,
+    name: pname.value,
+    age: age.value,
+    contact: contact.value,
+    trainNo: trainNo.value,
+    trainName: trainName.value,
+    classType: classType.value,
+    date: date.value,
+    from: from.value,
+    to: to.value,
+    status: "Booked"
+  };
+
+  localStorage.setItem(prn, JSON.stringify(ticket));
+  document.getElementById("msg").innerHTML =
+    "✅ Ticket Booked Successfully!<br>Your PRN Number: <b>" + prn + "</b>";
+}
+</script>
+
+</body>
+</html>
